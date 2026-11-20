@@ -1,0 +1,89 @@
+{
+    "agents": {
+        "defaults": {
+            "botName": "IzumiDeepSeek",
+            "model": "deepseek-flash",
+            "provider": "deepseek",
+            "temperature": 0.9,
+            "workspace": "${REPO_ROOT}/workspace"
+        }
+    },
+    "channels": {
+        "sendProgress": false,
+        "sendToolHints": false,
+        "showReasoning": false,
+        "telegram": {
+            "allowFrom": [
+                "8690530807"
+            ],
+            "enabled": true,
+            "token": "${TELEGRAM_BOT_TOKEN}"
+        }
+    },
+    "gateway": {
+        "heartbeatIntervalS": 1800,
+        "port": 18790
+    },
+    "memory": {
+        "dream": {
+            "enabled": true,
+            "intervalH": 2
+        },
+        "enabled": true
+    },
+    "providers": {
+        "deepseek": {
+            "apiKey": "${DEEPSEEK_API_KEY}"
+        }
+    },
+    "tools": {
+        "mcpServers": {
+            "fetch": {
+                "args": [
+                    "-m",
+                    "mcp_server_fetch"
+                ],
+                "command": "python"
+            },
+            "music": {
+                "args": [
+                    "${REPO_ROOT}/tools/music_mcp.py"
+                ],
+                "command": "python"
+            },
+            "stickers": {
+                "args": [
+                    "${REPO_ROOT}/tools/sticker_mcp.py"
+                ],
+                "command": "python"
+            },
+            "voice": {
+                "args": [
+                    "${REPO_ROOT}/tools/voice_mcp.py"
+                ],
+                "command": "python",
+                "toolTimeout": 120
+            },
+            "vps_manage": {
+                "args": [
+                    "${REPO_ROOT}/tools/vps_manage_mcp.py"
+                ],
+                "command": "python"
+            },
+            "vps_status": {
+                "args": [
+                    "${REPO_ROOT}/tools/vps_status_mcp.py"
+                ],
+                "command": "python"
+            }
+        },
+        "web": {
+            "search": {
+                "apiKey": "${TAVILY_API_KEY}",
+                "maxResults": 5,
+                "provider": "tavily",
+                "searchDepth": "basic"
+            }
+        }
+    }
+}

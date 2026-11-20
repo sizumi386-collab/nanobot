@@ -1,0 +1,10 @@
+# NanoBot 0.4.1 + MCP servers (Altare App Hosting, Python 3.13)
+nanobot-ai==0.4.1
+# Fetch MCP: PINNED to 2026.8.18. It requires MCP Python SDK 1.x
+# (mcp>=1.29.0,<2). Newer mcp-server-fetch needs mcp>=2.3, which breaks
+# nanobot-ai 0.4.1. Do NOT upgrade.
+mcp-server-fetch==2026.8.18
+yt-dlp
+edge-tts
+faster-whisper
+requests
